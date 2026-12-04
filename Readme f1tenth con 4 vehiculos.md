@@ -6,8 +6,6 @@ Esta guía describe los pasos necesarios para pasar de la prueba de evasión de 
 
 ## 1. Cambiar la configuración a 4 agentes (`sim.yaml`)
 
-Si vienes de probar el escenario de 2 carros, abre el archivo de configuración `sim.yaml` (ubicado en `~/f1tenth_ws/src/f1tenth_gym_ros/config/sim.yaml`) y verifica los siguientes parámetros:
-
 ### 1.1. Reemplazar Archivos de Fábrica para Habilitar 4 Vehículos
 
 Una vez que hayas verificado la simulación base, copia los archivos modificados de este repositorio sobre los archivos originales de `f1tenth_gym_ros` para habilitar el soporte de 4 vehículos (`EGO` rápido y 3 oponentes lentos `OPP`, `OPP2` y `OPP3`), sus modelos 3D en RViz y la configuración visual:
