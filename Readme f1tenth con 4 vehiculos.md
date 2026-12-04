@@ -8,6 +8,34 @@ Esta guía describe los pasos necesarios para pasar de la prueba de evasión de 
 
 Si vienes de probar el escenario de 2 carros, abre el archivo de configuración `sim.yaml` (ubicado en `~/f1tenth_ws/src/f1tenth_gym_ros/config/sim.yaml`) y verifica los siguientes parámetros:
 
+### 1.1. Reemplazar Archivos de Fábrica para Habilitar 4 Vehículos
+
+Una vez que hayas verificado la simulación base, copia los archivos modificados de este repositorio sobre los archivos originales de `f1tenth_gym_ros` para habilitar el soporte de 4 vehículos (`EGO` rápido y 3 oponentes lentos `OPP`, `OPP2` y `OPP3`), sus modelos 3D en RViz y la configuración visual:
+
+```bash
+REPO_DIR=~/f1tenth_ws/src/Follow-the-gap-Avoid-obstacle---F1_YP
+GYM_ROS_DIR=~/f1tenth_ws/src/f1tenth_gym_ros
+
+# 1. Reemplazar configuración de simulación, launch, RViz y modelos XACRO extra
+cp "$REPO_DIR/config/sim.yaml" "$GYM_ROS_DIR/config/sim.yaml"
+cp "$REPO_DIR/launch/gym_bridge_launch.py" "$GYM_ROS_DIR/launch/gym_bridge_launch.py"
+cp "$REPO_DIR/launch/gym_bridge.rviz" "$GYM_ROS_DIR/launch/gym_bridge.rviz"
+cp "$REPO_DIR/launch/opp2_racecar.xacro" "$GYM_ROS_DIR/launch/opp2_racecar.xacro"
+cp "$REPO_DIR/launch/opp3_racecar.xacro" "$GYM_ROS_DIR/launch/opp3_racecar.xacro"
+
+# 2. Reemplazar gym_bridge.py en el paquete f1tenth_gym_ros
+cp "$REPO_DIR/src/f1tenth_gym_ros/gym_bridge.py" "$GYM_ROS_DIR/f1tenth_gym_ros/gym_bridge.py"
+
+# 3. Ajustar map_path y extensión en sim.yaml tras copiarlo
+sed -i "s|map_path:.*|map_path: '/home/$USER/f1tenth_ws/src/f1tenth_gym_ros/maps/Catalunya_map'\vert{}g" "$GYM_ROS_DIR/config/sim.yaml"
+sed -i "s|map_img_ext:.*|map_img_ext: '.png'|g" "$GYM_ROS_DIR/config/sim.yaml"
+
+# 4. Recompilar el workspace para aplicar los cambios
+source /opt/ros/humble/setup.bash
+cd ~/f1tenth_ws
+colcon build --symlink-install
+source install/setup.bash
+
 1. Cambia el número de agentes de `2` a `4`:
    ```yaml
    num_agent: 4
