@@ -36,10 +36,12 @@ cd ~/f1tenth_ws
 colcon build --symlink-install
 source install/setup.bash
 
+   ```
+
 1. Cambia el número de agentes de `2` a `4`:
    ```yaml
    num_agent: 4
-   ```
+
 2. Confirma que las posiciones iniciales (`sx, sy, stheta`, `sx1, sy1, stheta1`, `sx2, sy2, stheta2` y `sx3, sy3, stheta3`) estén separadas dentro de la pista para evitar colisiones en el arranque.
 
 ---
