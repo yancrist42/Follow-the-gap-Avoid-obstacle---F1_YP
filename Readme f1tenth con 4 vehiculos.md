@@ -122,3 +122,11 @@ python3 ~/f1tenth_ws/src/Follow-the-gap-Avoid-obstacle---F1_YP/src/controllers/c
 * **Los carros no avanzan:** verifica que las 4 terminales de los controladores estén activas sin errores; si falta alguno, `gym_bridge` queda en espera del cuarto comando de `drive`.
 * **Colisión de nombres de nodo:** asegúrate de que cada terminal use un `__node:=...` distinto (`ego_gap_node`, `opp_gap_node`, `opp2_gap_node`, `opp3_gap_node`).
 * **Volver a la prueba de 2 carros:** cambia `num_agent: 2` en `sim.yaml`, recompila con `colcon build --symlink-install` y lanza únicamente las terminales de `OPP` y `EGO`.
+
+## 7. Video Demostracion de 4 carros con y sin obstaculos
+
+Sin obstaculos
+https://youtu.be/v7rUZEv5m1Y
+
+Con obstaculos
+https://youtu.be/2zwn8SHx9YU
