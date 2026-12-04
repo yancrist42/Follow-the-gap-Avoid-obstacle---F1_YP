@@ -1,6 +1,6 @@
 # Guía de Simulación de 4 Vehículos en F1Tenth
 
-Esta guía describe los pasos necesarios para pasar de la prueba de evasión de obstáculos con **2 vehículos** (`EGO` y `OPP`) a la simulación completa con **4 vehículos** (`EGO` rápido y 3 oponentes lentos: `OPP`, `OPP2` y `OPP3`), asumiendo que los archivos del paquete (`gym_bridge.py`, `gym_bridge_launch.py`, `sim.yaml` y los `.xacro`) ya cuentan con las modificaciones aplicadas.
+Esta guía describe los pasos necesarios para pasar de la prueba de evasión de obstáculos con **2 vehículos** (`EGO` y `OPP`) a la simulación completa con **4 vehículos** (`EGO` rápido y 3 oponentes lentos: `OPP`, `OPP2` y `OPP3`), haciendo uso de los archivos del paquete (`gym_bridge.py`, `gym_bridge_launch.py`, `sim.yaml` y los `.xacro`) que ya cuentan con las modificaciones aplicadas.
 
 ---
 
